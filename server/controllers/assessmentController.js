@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const Assessment = require("../models/Assessment");
 const { parseAssessmentEmail } = require("../services/emailParser");
+const { checkRepo } = require("../services/repoChecker");
 
 const STATUSES = ["received", "in_progress", "submitted", "interview", "offer", "rejected"];
 const validId = (id) => mongoose.Types.ObjectId.isValid(id);
@@ -102,6 +103,31 @@ exports.updateStatus = async (req, res, next) => {
     );
     if (!assessment) return res.status(404).json({ error: "Assessment not found." });
     res.json(assessment);
+  } catch (err) {
+    next(err);
+  }
+};
+
+// POST /api/assessments/:id/readiness  -> check a GitHub repo and save the score
+exports.checkReadiness = async (req, res, next) => {
+  try {
+    if (!validId(req.params.id)) return res.status(400).json({ error: "Invalid id." });
+
+    const { repoUrl } = req.body;
+    if (!repoUrl || !repoUrl.trim()) {
+      return res.status(400).json({ error: "repoUrl is required." });
+    }
+
+    const assessment = await Assessment.findById(req.params.id);
+    if (!assessment) return res.status(404).json({ error: "Assessment not found." });
+
+    const result = await checkRepo(repoUrl, assessment.dueAt);
+
+    assessment.repoUrl = repoUrl.trim();
+    assessment.readiness = { score: result.score, checkedAt: result.checkedAt };
+    await assessment.save();
+
+    res.json(result);
   } catch (err) {
     next(err);
   }

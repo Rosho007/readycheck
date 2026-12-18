@@ -21,6 +21,10 @@ const assessmentSchema = new mongoose.Schema(
       default: "received",
     },
     repoUrl: { type: String, trim: true },
+    readiness: {
+      score: { type: Number, min: 0, max: 100 },
+      checkedAt: { type: Date },
+    },
   },
   { timestamps: true }
 );
