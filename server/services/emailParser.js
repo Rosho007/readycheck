@@ -38,7 +38,7 @@ function extractChecklist(text) {
     if (!match) continue;
     const itemText = match[1].trim();
     if (/\d+\s*%/.test(itemText)) continue; // skip evaluation weights
-    if (itemText.length < 8) continue;      // skip short lines like "React.js"
+   if (itemText.split(/\s+/).length < 3) continue;   // skip short lines like "React.js"
     items.push({ text: itemText, done: false });
   }
   return items;
