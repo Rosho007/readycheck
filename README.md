@@ -112,7 +112,17 @@ node testReadliness.js   # checks this repo's readiness score
 ```
 
 ## Screenshots
-Screenshots of the app will be added here.
+**Home: all assessments**
+![Home screen](screenshots/home.png)
+
+**Assessment details: countdown, tech stack and scoring weights**
+![Assessment details](screenshots/detail.png)
+
+**Interactive checklist**
+![Checklist](screenshots/checklist.png)
+
+**Repo readiness check: this repo scores 100/100**
+![Readiness check](screenshots/readiness.png)
 
 ## AI development experience (Code0)
 I used the Code0 VS Code extension (with the free OpenRouter model) during development.
