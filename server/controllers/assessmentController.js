@@ -14,8 +14,13 @@ exports.createAssessment = async (req, res, next) => {
     if (!company || !role) {
       return res.status(400).json({ error: "Company and role are required." });
     }
-    if (!rawText || rawText.trim().length < 50) {
-      return res.status(400).json({ error: "Please paste the full assessment email." });
+        if (rawText.length > 20000) {
+      return res.status(400).json({ error: "The email is too long (maximum 20,000 characters)." });
+    
+    }
+
+        if (rawText.length > 20000) {
+      return res.status(400).json({ error: "The email is too long (maximum 20,000 characters)." });
     }
 
     const received = receivedAt ? new Date(receivedAt) : new Date();

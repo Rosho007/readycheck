@@ -15,6 +15,11 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
+if (!process.env.MONGO_URI) {
+  console.error("MONGO_URI is missing. Copy server/.env.example to server/.env and fill it in.");
+  process.exit(1);
+}
+
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {

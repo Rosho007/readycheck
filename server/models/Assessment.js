@@ -4,7 +4,7 @@ const assessmentSchema = new mongoose.Schema(
   {
     company: { type: String, required: true, trim: true },
     role: { type: String, required: true, trim: true },
-    rawText: { type: String, required: true, minlength: 50 },
+            rawText: { type: String, required: true, minlength: 50, maxlength: 20000 },
     receivedAt: { type: Date, required: true },
     dueAt: { type: Date },
     techStack: [String],
