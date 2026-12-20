@@ -23,3 +23,14 @@
 - **How Code0 helped:** I selected the PR Reviewer agent. It listed 6 findings: credentials in server/.env, no check that MONGO_URI exists, the GitHub token pattern, repo URL validation, no retry on GitHub rate limits, and no maximum length for the pasted email.
 - **What I verified myself:** I checked each finding against my code instead of accepting the verdict blindly. Finding 1 was a false positive: server/.env is only on my machine, is ignored by .gitignore and was never committed, so deleting it would have broken the app. Findings 3, 4 and 5 were low risk: the GitHub token is optional and read from .env, the URL regex only allows safe characters, and rate limits already show a clear error and are listed as a known limitation.
 - **Outcome:** I fixed the real issues: added server/.env.example (a safe template with no real password), made the server stop with a clear message if MONGO_URI is missing, and added a 20,000-character maximum for the pasted email in both the controller and the model. All 11 tests still pass.
+
+## AI development experience (Code0)
+I used the Code0 VS Code extension (with the free OpenRouter model) throughout development.
+I reviewed every command before allowing it, and checked every suggestion against my own code.
+Full details are in [AI_LOG.md](AI_LOG.md).
+
+1. **Debugging MongoDB connection errors:** Code0 explained the causes of "Invalid connection string" and "bad auth".
+2. **Reviewing the email parser:** Code0 found 3 weak points in my regex patterns, and I improved the deadline parsing. I rejected an unsafe command that tried to search my whole disk.
+3. **Test Writer agent:** generated unit tests that caught a real off-by-one bug in my checklist rule. I fixed the rule and rewrote one incorrect AI-generated test myself. 11 tests now pass.
+4. **Security Reviewer agent:** confirmed that no `.env` file or secret was ever committed to Git history.
+5. **PR Reviewer agent:** final code review. I fixed the real issues (missing `MONGO_URI` check, a `.env.example` template, a maximum email length) and explained why the other findings were false positives or low risk.
